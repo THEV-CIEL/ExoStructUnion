@@ -6,24 +6,30 @@
 
 
 using namespace std;
-int px = 0;
-int py = 0;
-int Poids = 0;
-float Longueur = 0.0;
-int Num;
-
-
 
 
 enum EEtat {vide,palette,rouleau};
 
 
+struct SPalette {
+
+	int Poids;
+	char REF[20];
+
+
+};
+
+
+struct SRouleau {
+
+	float longueur;
+	int num;
 
 
 
+};
 
-
-typedef union ContenuC {
+union ContenuC {
 
 	SPalette paletteCasier;
 	SRouleau rouleauCasier;
@@ -33,29 +39,8 @@ typedef union ContenuC {
 };
 
 
-typedef struct SPalette {
-
-	int Poids;
-	char REF[20];
 
 
-};
-typedef struct SRouleau {
-
-	float longeur;
-	int num;
-
-
-
-};
-typedef struct SContenu {
-	SPalette palletteCasier;
-	SRouleau rouleauCasier;
-
-
-
-
-};
 
 struct SCasier {
 
@@ -70,15 +55,17 @@ int main() {
 	SRouleau ro1 = { 10.5 , 552 };
 
 	SPalette pa1;
-	pa1.Poids = 101.2;
+	pa1.Poids = 101;
 	strcpy_s(pa1.REF, "ref1");
+
+
 	EEtat etatC1 = EEtat::vide;
 	ContenuC cont = { pa1 };
 	cont.rouleauCasier = ro1;
 
-	SCasier c1;
+	SCasier c1 ;
 	c1.contenu = cont;
-	c1.etat = rouleau;
+	c1.etat = palette;
 	c1.px = 2;
 	c1.py = 3;
 
@@ -88,10 +75,17 @@ int main() {
 	SCasier c2 = { 2, 3, palette, { 20.5, "ref2" } };
 	SCasier tabCasier[9];
 	tabCasier[0] = c1;
+	tabCasier[2] = c2;
 	
 
 
 	cout << "transgerbeur.cpp";
-
-
+	cout << "Taille EEtat : " << sizeof(EEtat) << " octets" << endl;
+	cout << "Taille SPalette : " << sizeof(SPalette) << " octets" << endl;
+	cout << "Taille SRouleau : " << sizeof(SRouleau) << " octets" << endl;
+	cout << "Taille ContenuC : " << sizeof(ContenuC) << " octets" << endl;
+	cout << "Taille SCasier : " << sizeof(SCasier) << " octets" << endl;
+	cout << "Taille tabCasier : " << sizeof(tabCasier) << " octets" << endl;
+	
+	return EXIT_SUCCESS;
 }
