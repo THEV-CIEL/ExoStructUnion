@@ -24,8 +24,8 @@ struct EmployerE {
 };
 
 int choix = 0;
-//EmployerE EmplyerF();
-//void AficheEmp(EmployerE emp);
+EmployerE EmplyerF();
+void AficheEmp(EmployerE emp);
 int main() {
 
 
@@ -40,4 +40,39 @@ int main() {
 	cout << employer1.DatePFP.jour << "/" << employer1.DatePFP.mois << "/" << employer1.DatePFP.anne << endl;
 
 	cout << "Nouvelle enmployer:";
+	EmployerE employer2 = EmplyerF();
+
+	AficheEmp(employer2);
+}
+
+EmployerE EmplyerF() {
+
+	EmployerE nouveau;
+	cout << "Nom : ";
+	cin >> nouveau.Nom;
+
+	cout << "Prenom : ";
+	cin >> nouveau.Prenom;
+
+	cout << "Date de debut (jour, mois, annee, separes par des espaces) : ";
+	cin >> nouveau.DateD.jour >> nouveau.DateD.mois >> nouveau.DateD.anne;
+
+	cout << "Date de fin PFP (jour, mois, annee, separes par des espaces) : ";
+	cin >> nouveau.DatePFP.jour >> nouveau.DatePFP.mois >> nouveau.DatePFP.anne;
+
+	return nouveau;
+
+
+
+
+}
+
+void AficheEmp(EmployerE emp) {
+
+	cout << emp.Nom << " " << emp.Prenom << endl;
+	cout << emp.DateD.jour << "/" << emp.DateD.mois << "/" << emp.DateD.anne << " --> ";
+	cout << emp.DatePFP.jour << "/" << emp.DatePFP.mois << "/" << emp.DatePFP.anne << endl;
+
+
+
 }
