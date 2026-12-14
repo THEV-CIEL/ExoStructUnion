@@ -3,12 +3,16 @@
 #include <iostream>
 using namespace std;
 
+struct Srgb
+{
+	unsigned char r;
+	unsigned char g;
+	unsigned char b;
+};
 
-int main() {
-
-
-
-	cout << "rgb.cpp";
-
-
-}
+union UColor
+{
+	unsigned int val;
+	Srgb components;
+	unsigned char tabCol[3];
+};
