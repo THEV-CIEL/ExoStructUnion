@@ -22,7 +22,6 @@ struct EmployerE {
 	DateE DatePFP;
 
 };
-
 int choix = 0;
 EmployerE EmplyerF();
 void AficheEmp(EmployerE emp);
@@ -43,7 +42,53 @@ int main() {
 	EmployerE employer2 = EmplyerF();
 
 	AficheEmp(employer2);
+
+	cout << "affiche employer shouaiter :";
+
+	for (int i = 0; i != choix; i = 0) {
+		cout << "choisi 1 pour le premier employer ou 2 pour le deuxième et 3 pour rajouter";
+		cin >> choix;
+		if (choix >= 1) {
+			switch (choix) {
+			case 1:
+
+
+				AficheEmp(employer1);
+
+
+				break;
+
+
+			case 2:
+
+
+				AficheEmp(employer2);
+
+
+				break;
+
+			case 3:
+
+				EmployerE employer3 = EmplyerF();
+
+				AficheEmp(employer3);
+			}
+		}
+		else {
+
+			cout << "Aurvoire";
+
+		}
+	}
+
+
+
+
+	return EXIT_SUCCESS;
 }
+
+
+
 
 EmployerE EmplyerF() {
 
