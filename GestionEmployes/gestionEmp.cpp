@@ -4,12 +4,13 @@
 using namespace std;
 
 
-int main() {
 
 
 
-	cout << "gestionEmp.cpp";
+struct DateE {
+	int jour;
+	int mois;
+	int anne;
 
 
-
-}
+};
