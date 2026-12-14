@@ -14,3 +14,11 @@ struct DateE {
 
 
 };
+
+struct EmployerE {
+	char Nom[50];
+	char Prenom[20];
+	DateE DateD;
+	DateE DatePFP;
+
+};
