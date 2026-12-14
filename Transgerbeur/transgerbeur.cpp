@@ -8,7 +8,7 @@
 using namespace std;
 
 
-enum EEtat {vide,palette,rouleau};
+enum EEtat { vide, palette, rouleau };
 
 
 struct SPalette {
@@ -63,7 +63,7 @@ int main() {
 	ContenuC cont = { pa1 };
 	cont.rouleauCasier = ro1;
 
-	SCasier c1 ;
+	SCasier c1;
 	c1.contenu = cont;
 	c1.etat = palette;
 	c1.px = 2;
@@ -76,7 +76,7 @@ int main() {
 	SCasier tabCasier[9];
 	tabCasier[0] = c1;
 	tabCasier[2] = c2;
-	
+
 
 
 	cout << "transgerbeur.cpp";
@@ -86,6 +86,6 @@ int main() {
 	cout << "Taille ContenuC : " << sizeof(ContenuC) << " octets" << endl;
 	cout << "Taille SCasier : " << sizeof(SCasier) << " octets" << endl;
 	cout << "Taille tabCasier : " << sizeof(tabCasier) << " octets" << endl;
-	
+
 	return EXIT_SUCCESS;
 }
